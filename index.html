@@ -1,0 +1,1003 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Prince Gwion | IAM Analyst & Cybersecurity Professional</title>
+<meta name="description" content="Portfolio of Prince Gwion, an Identity and Access Management (IAM) Analyst specializing in provisioning, least privilege enforcement, and identity governance." />
+
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<!-- Tailwind CDN -->
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          deep:   '#0A0D12',
+          panel:  '#11151C',
+          line:   '#1E2530',
+          sapphire: {
+            DEFAULT: '#3D7DFF',
+            dim: '#274A99',
+          },
+          emerald2: {
+            DEFAULT: '#22C55E',
+            dim: '#1A7A42',
+          },
+          ash: {
+            100: '#E7E9ED',
+            300: '#AEB6C2',
+            500: '#78828F',
+          }
+        },
+        fontFamily: {
+          display: ['"Space Grotesk"', 'sans-serif'],
+          body: ['Inter', 'sans-serif'],
+          mono: ['"JetBrains Mono"', 'monospace'],
+        },
+      }
+    }
+  }
+</script>
+
+<style>
+  html { background-color: #0A0D12; }
+  body {
+    font-family: 'Inter', sans-serif;
+    background-color: #0A0D12;
+    color: #E7E9ED;
+  }
+  h1, h2, h3, h4, .font-display { font-family: 'Space Grotesk', sans-serif; }
+  code, .font-mono, .terminal { font-family: 'JetBrains Mono', monospace; }
+
+  /* Subtle grid backdrop */
+  .grid-backdrop {
+    background-image:
+      linear-gradient(to right, rgba(255,255,255,0.035) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255,255,255,0.035) 1px, transparent 1px);
+    background-size: 44px 44px;
+    -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 0%, black 40%, transparent 90%);
+    mask-image: radial-gradient(ellipse 70% 60% at 50% 0%, black 40%, transparent 90%);
+  }
+
+  ::selection { background: #274A99; color: #fff; }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 10px; }
+  ::-webkit-scrollbar-track { background: #0A0D12; }
+  ::-webkit-scrollbar-thumb { background: #1E2530; border-radius: 6px; }
+  ::-webkit-scrollbar-thumb:hover { background: #2A3340; }
+
+  /* Focus visibility */
+  a:focus-visible, button:focus-visible {
+    outline: 2px solid #3D7DFF;
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  /* Terminal feed */
+  #log-feed { scroll-behavior: smooth; }
+  .log-line { opacity: 0; animation: fadeIn 0.4s ease forwards; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+  .status-granted { color: #22C55E; }
+  .status-denied { color: #F2545B; }
+  .status-info { color: #3D7DFF; }
+
+  .blink { animation: blink 1.1s step-start infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+
+  /* Reveal on scroll */
+  .reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.6s ease, transform 0.6s ease; }
+  .reveal.in-view { opacity: 1; transform: translateY(0); }
+
+  @media (prefers-reduced-motion: reduce) {
+    .log-line { animation: none; opacity: 1; }
+    .blink { animation: none; }
+    .reveal { transition: none; opacity: 1; transform: none; }
+  }
+
+  .badge-chip {
+    border: 1px solid #1E2530;
+    background: rgba(255,255,255,0.02);
+  }
+
+  .code-block {
+    background: #0D1117;
+    border: 1px solid #1E2530;
+  }
+
+  .nav-link { position: relative; }
+  .nav-link::after {
+    content: '';
+    position: absolute;
+    left: 0; bottom: -4px;
+    width: 0%; height: 1px;
+    background: #3D7DFF;
+    transition: width 0.25s ease;
+  }
+  .nav-link:hover::after { width: 100%; }
+</style>
+</head>
+
+<body class="antialiased">
+
+<!-- ============ NAVBAR ============ -->
+<header class="fixed top-0 inset-x-0 z-50 border-b border-line/80 bg-deep/85 backdrop-blur">
+  <nav class="max-w-6xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between">
+    <a href="#top" class="flex items-center gap-2 font-display font-semibold text-ash-100 tracking-tight">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#3D7DFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 4v6c0 5-3.4 8.4-8 10-4.6-1.6-8-5-8-10V6l8-4z"/><path d="M9.5 12l1.8 1.8L15 10"/></svg>
+      <span>P.&nbsp;Gwion<span class="text-sapphire">.</span></span>
+    </a>
+
+    <div class="hidden md:flex items-center gap-8 text-sm text-ash-300 font-medium">
+      <a href="#about" class="nav-link hover:text-ash-100 transition-colors">About</a>
+      <a href="#experience" class="nav-link hover:text-ash-100 transition-colors">Experience</a>
+      <a href="#skills" class="nav-link hover:text-ash-100 transition-colors">Technical Skills</a>
+      <a href="#projects" class="nav-link hover:text-ash-100 transition-colors">IAM Projects</a>
+      <a href="#contact" class="nav-link hover:text-ash-100 transition-colors">Contact</a>
+    </div>
+
+    <a href="#contact" class="hidden md:inline-flex items-center gap-2 text-sm font-semibold px-4 py-2 rounded-md bg-sapphire hover:bg-[#2f68e0] text-white transition-colors">
+      Request Access
+    </a>
+
+    <!-- Hamburger -->
+    <button id="menu-btn" aria-label="Toggle navigation menu" aria-expanded="false" class="md:hidden w-9 h-9 flex flex-col items-center justify-center gap-1.5 rounded-md border border-line">
+      <span class="menu-bar block w-4 h-[1.5px] bg-ash-100 transition-transform"></span>
+      <span class="menu-bar block w-4 h-[1.5px] bg-ash-100 transition-opacity"></span>
+      <span class="menu-bar block w-4 h-[1.5px] bg-ash-100 transition-transform"></span>
+    </button>
+  </nav>
+
+  <!-- Mobile menu -->
+  <div id="mobile-menu" class="hidden md:hidden border-t border-line bg-deep/95 px-5 py-4 space-y-3 text-ash-300 font-medium">
+    <a href="#about" class="block py-1 hover:text-ash-100">About</a>
+    <a href="#experience" class="block py-1 hover:text-ash-100">Experience</a>
+    <a href="#skills" class="block py-1 hover:text-ash-100">Technical Skills</a>
+    <a href="#projects" class="block py-1 hover:text-ash-100">IAM Projects</a>
+    <a href="#contact" class="block py-1 hover:text-ash-100">Contact</a>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<section id="top" class="relative pt-36 pb-24 sm:pt-44 sm:pb-32 grid-backdrop">
+  <div class="max-w-6xl mx-auto px-5 sm:px-8 grid lg:grid-cols-[1.15fr_0.85fr] gap-14 items-center">
+
+    <div>
+      <div class="inline-flex items-center gap-2 badge-chip rounded-full px-3.5 py-1.5 text-xs font-mono text-emerald2 mb-6">
+        <span class="w-1.5 h-1.5 rounded-full bg-emerald2 blink"></span>
+        STATUS: OPEN_TO_WORK · PUBLIC TRUST CLEARED
+      </div>
+
+      <p class="text-sm font-mono text-ash-500 tracking-widest mb-3">PRINCE S. GWION &mdash; SEBRING, FL</p>
+
+      <h1 class="font-display text-4xl sm:text-5xl lg:text-[3.4rem] leading-[1.08] font-semibold text-ash-100 tracking-tight">
+        Securing digital identities.<br class="hidden sm:block" />
+        Enforcing <span class="text-sapphire">least privilege</span>.<br class="hidden sm:block" />
+        Sustaining <span class="text-emerald2">compliance</span>.
+      </h1>
+
+      <p class="mt-6 text-ash-300 text-base sm:text-lg leading-relaxed max-w-xl">
+        IAM Analyst and cybersecurity professional with 10+ years across NOC operations, IT
+        consulting, and enterprise access administration &mdash; now focused on identity governance,
+        access provisioning, and Zero Trust access control. Active Public Trust clearance,
+        CompTIA Security+ CE, and a B.S. in Computer Science.
+      </p>
+
+      <div class="mt-9 flex flex-wrap gap-4">
+        <a href="#projects" class="inline-flex items-center gap-2 px-5 py-3 rounded-md bg-sapphire hover:bg-[#2f68e0] text-white text-sm font-semibold transition-colors">
+          View IAM Projects
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a href="resume.pdf" class="inline-flex items-center gap-2 px-5 py-3 rounded-md border border-line hover:border-ash-500 text-ash-100 text-sm font-semibold transition-colors">
+          Download Resume
+        </a>
+      </div>
+
+      <div class="mt-10 flex flex-wrap gap-x-8 gap-y-3 text-xs font-mono text-ash-500">
+        <span>AZURE_AD / ENTRA_ID</span>
+        <span>ACTIVE_DIRECTORY</span>
+        <span>RBAC · SSO · MFA</span>
+        <span>SIEM: SPLUNK / CHRONICLE</span>
+      </div>
+    </div>
+
+    <!-- Terminal signature element -->
+    <div class="reveal rounded-xl border border-line bg-panel shadow-2xl shadow-black/40 overflow-hidden">
+      <div class="flex items-center gap-2 px-4 py-3 border-b border-line bg-white/[0.02]">
+        <span class="w-2.5 h-2.5 rounded-full bg-[#F2545B]/70"></span>
+        <span class="w-2.5 h-2.5 rounded-full bg-[#E7B93B]/70"></span>
+        <span class="w-2.5 h-2.5 rounded-full bg-[#22C55E]/70"></span>
+        <span class="ml-3 text-xs font-mono text-ash-500">iam-access-monitor &mdash; live feed</span>
+      </div>
+      <div id="log-feed" class="terminal p-5 text-[13px] leading-6 h-[300px] overflow-y-hidden">
+        <!-- populated via JS -->
+      </div>
+      <div class="border-t border-line px-4 py-2.5 text-[11px] font-mono text-ash-500 flex justify-between">
+        <span>events/sec: <span class="text-emerald2">4.2</span></span>
+        <span>policy: <span class="text-sapphire">PoLP-enforced</span></span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============ ABOUT & CERTIFICATIONS ============ -->
+<section id="about" class="py-24 border-t border-line">
+  <div class="max-w-6xl mx-auto px-5 sm:px-8">
+
+    <div class="reveal max-w-2xl mb-14">
+      <span class="text-xs font-mono text-sapphire tracking-widest">01 / ABOUT</span>
+      <h2 class="font-display text-3xl sm:text-4xl font-semibold text-ash-100 mt-3">
+        From the NOC floor to identity governance.
+      </h2>
+      <p class="mt-5 text-ash-300 leading-relaxed">
+        My background started in network operations and IT consulting &mdash; resolving incidents
+        under SLA pressure, hardening firewalls, and keeping enterprise environments online as a NOC
+        Technician at Trace3 and an IT Consultant at TEKAdvance. That foundation naturally pulled me
+        toward the layer that governs <em>who</em> gets access to <em>what</em>, and <em>why</em>.
+        Earning my CompTIA Security+ CE and Google Cybersecurity Professional Certificate, on top of
+        a B.S. in Computer Science from Fort Hays State University, gave that instinct a framework:
+        least privilege, separation of duties, and continuous access review. I now focus that
+        experience on Identity and Access Management &mdash; provisioning and deprovisioning users
+        across Azure AD / Microsoft Entra ID, hardening access controls, and applying NIST and MITRE
+        ATT&CK principles to reduce risk exposure.
+      </p>
+      <p class="mt-4 text-ash-300 leading-relaxed">
+        I hold an active Public Trust clearance, making me immediately eligible for civilian agency
+        contractor roles that require verified, governed access to sensitive systems. Outside of
+        logical access, I also work hands-on with physical access control &mdash; installing and
+        programming the door strikes, mag-locks, and access hardware that enforce those same
+        policies at the building level.
+      </p>
+    </div>
+
+    <!-- Education -->
+    <div class="reveal flex flex-wrap gap-6 mb-16 text-sm">
+      <div class="flex items-start gap-3">
+        <svg class="shrink-0 mt-0.5" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#3D7DFF" stroke-width="1.8"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c0 1.5 3 3 6 3s6-1.5 6-3v-5"/></svg>
+        <div>
+          <p class="text-ash-100 font-medium">B.S., Computer Science</p>
+          <p class="text-ash-500 text-xs mt-0.5">Fort Hays State University &middot; 2021</p>
+        </div>
+      </div>
+      <div class="flex items-start gap-3">
+        <svg class="shrink-0 mt-0.5" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#22C55E" stroke-width="1.8"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c0 1.5 3 3 6 3s6-1.5 6-3v-5"/></svg>
+        <div>
+          <p class="text-ash-100 font-medium">A.A.S.</p>
+          <p class="text-ash-500 text-xs mt-0.5">Grand Rapids Community College &middot; 2015</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Key results -->
+    <div class="reveal grid grid-cols-2 md:grid-cols-3 gap-4 mb-16">
+      <div class="badge-chip rounded-lg p-5">
+        <p class="font-display text-2xl sm:text-3xl font-semibold text-sapphire">80%</p>
+        <p class="text-xs text-ash-500 mt-1 leading-snug">Incidents resolved within 15-min SLA across 20+ enterprise clients (Trace3)</p>
+      </div>
+      <div class="badge-chip rounded-lg p-5">
+        <p class="font-display text-2xl sm:text-3xl font-semibold text-emerald2">1,000+</p>
+        <p class="text-xs text-ash-500 mt-1 leading-snug">User identities managed through Azure AD & Microsoft Entra ID lifecycle</p>
+      </div>
+      <div class="badge-chip rounded-lg p-5">
+        <p class="font-display text-2xl sm:text-3xl font-semibold text-sapphire">99.5%</p>
+        <p class="text-xs text-ash-500 mt-1 leading-snug">System availability across multi-client NOC environments</p>
+      </div>
+      <div class="badge-chip rounded-lg p-5">
+        <p class="font-display text-2xl sm:text-3xl font-semibold text-emerald2">96%</p>
+        <p class="text-xs text-ash-500 mt-1 leading-snug">Customer satisfaction supporting Apple, Windows & Android devices (Geek Squad)</p>
+      </div>
+      <div class="badge-chip rounded-lg p-5">
+        <p class="font-display text-2xl sm:text-3xl font-semibold text-sapphire">+30%</p>
+        <p class="text-xs text-ash-500 mt-1 leading-snug">Threat detection efficiency improved via MITRE ATT&CK / NIST framework labs</p>
+      </div>
+      <div class="badge-chip rounded-lg p-5">
+        <p class="font-display text-2xl sm:text-3xl font-semibold text-emerald2">&minus;25%</p>
+        <p class="text-xs text-ash-500 mt-1 leading-snug">Client risk exposure reduced via firewall hardening & access control</p>
+      </div>
+    </div>
+
+    <!-- Certifications -->
+    <div class="reveal">
+      <h3 class="text-xs font-mono text-ash-500 tracking-widest mb-5">CERTIFICATIONS & CLEARANCE</h3>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+
+        <div class="flex items-start gap-3 border border-line rounded-lg p-4 bg-panel">
+          <svg class="shrink-0 mt-0.5" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#3D7DFF" stroke-width="1.8"><path d="M12 2l8 4v6c0 5-3.4 8.4-8 10-4.6-1.6-8-5-8-10V6l8-4z"/></svg>
+          <div>
+            <p class="text-sm font-medium text-ash-100">CompTIA Security+ CE</p>
+            <p class="text-xs text-ash-500 mt-0.5">Core security & risk fundamentals</p>
+          </div>
+        </div>
+
+        <div class="flex items-start gap-3 border border-line rounded-lg p-4 bg-panel">
+          <svg class="shrink-0 mt-0.5" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#22C55E" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M8 12l2.5 2.5L16 9"/></svg>
+          <div>
+            <p class="text-sm font-medium text-ash-100">Google Cybersecurity Professional Certificate</p>
+            <p class="text-xs text-ash-500 mt-0.5">SIEM, incident response, Python</p>
+          </div>
+        </div>
+
+        <div class="flex items-start gap-3 border border-line rounded-lg p-4 bg-panel">
+          <svg class="shrink-0 mt-0.5" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#3D7DFF" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/></svg>
+          <div>
+            <p class="text-sm font-medium text-ash-100">AWS Generative AI Applications</p>
+            <p class="text-xs text-ash-500 mt-0.5">Applied AI for security workflows</p>
+          </div>
+        </div>
+
+        <div class="flex items-start gap-3 border border-line rounded-lg p-4 bg-panel">
+          <svg class="shrink-0 mt-0.5" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#22C55E" stroke-width="1.8"><path d="M4 20l8-16 8 16"/></svg>
+          <div>
+            <p class="text-sm font-medium text-ash-100">Microsoft Azure AZ-900</p>
+            <p class="text-xs text-ash-500 mt-0.5">Cloud fundamentals</p>
+          </div>
+        </div>
+
+        <div class="flex items-start gap-3 border border-line rounded-lg p-4 bg-panel">
+          <svg class="shrink-0 mt-0.5" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#3D7DFF" stroke-width="1.8"><rect x="4" y="10" width="16" height="10" rx="1.5"/><path d="M8 10V7a4 4 0 018 0v3"/></svg>
+          <div>
+            <p class="text-sm font-medium text-ash-100">Active Public Trust Clearance</p>
+            <p class="text-xs text-ash-500 mt-0.5">Federal civilian eligibility</p>
+          </div>
+        </div>
+
+        <div class="flex items-start gap-3 border border-line rounded-lg p-4 bg-panel">
+          <svg class="shrink-0 mt-0.5" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#22C55E" stroke-width="1.8"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6l7-3z"/><path d="M9.5 12l2 2 3.5-4"/></svg>
+          <div>
+            <p class="text-sm font-medium text-ash-100">DoD 8570 IAT Level II</p>
+            <p class="text-xs text-ash-500 mt-0.5">Compliant</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============ PROFESSIONAL EXPERIENCE ============ -->
+<section id="experience" class="py-24 border-t border-line bg-panel/40">
+  <div class="max-w-6xl mx-auto px-5 sm:px-8">
+
+    <div class="reveal max-w-2xl mb-14">
+      <span class="text-xs font-mono text-emerald2 tracking-widest">EXPERIENCE</span>
+      <h2 class="font-display text-3xl sm:text-4xl font-semibold text-ash-100 mt-3">
+        A decade across access, security, and infrastructure.
+      </h2>
+      <p class="mt-5 text-ash-300 leading-relaxed">
+        Every role below touched some part of the access lifecycle &mdash; from provisioning
+        accounts and monitoring security events to hardening the firewalls and physical hardware
+        that enforce access policy in the real world.
+      </p>
+    </div>
+
+    <div class="reveal relative border-l border-line pl-8 space-y-12">
+
+      <div class="relative">
+        <span class="absolute -left-[38px] top-1 w-3 h-3 rounded-full bg-sapphire ring-4 ring-deep"></span>
+        <p class="text-xs font-mono text-ash-500">AUG 2025 &ndash; PRESENT</p>
+        <h3 class="font-display text-lg font-semibold text-ash-100 mt-1">Low Voltage Technician</h3>
+        <p class="text-sm text-sapphire font-medium">BCI Integrated Solutions &middot; Jupiter, FL</p>
+        <ul class="mt-3 text-sm text-ash-300 space-y-1.5 list-disc list-inside">
+          <li>Install and configure physical access control systems &mdash; door strikes, mag-locks, sensors, and access hardware &mdash; for secure facility environments.</li>
+          <li>Program and integrate control boards and access management systems supporting physical security operations.</li>
+          <li>Deploy structured cabling and rack infrastructure for access control and surveillance connectivity.</li>
+        </ul>
+      </div>
+
+      <div class="relative">
+        <span class="absolute -left-[38px] top-1 w-3 h-3 rounded-full bg-emerald2 ring-4 ring-deep"></span>
+        <p class="text-xs font-mono text-ash-500">SEP 2024 &ndash; AUG 2025</p>
+        <h3 class="font-display text-lg font-semibold text-ash-100 mt-1">Cybersecurity Consultant (Contract)</h3>
+        <p class="text-sm text-emerald2 font-medium">Self-Employed &middot; West Palm Beach, FL</p>
+        <ul class="mt-3 text-sm text-ash-300 space-y-1.5 list-disc list-inside">
+          <li>Conducted security assessments and recommended access control improvements to strengthen client identity and security posture.</li>
+          <li>Developed Python scripts and SIEM reports to support user access auditing and threat detection.</li>
+          <li>Analyzed user access permissions and authentication workflows to identify excessive privileges and strengthen least-privilege controls.</li>
+        </ul>
+      </div>
+
+      <div class="relative">
+        <span class="absolute -left-[38px] top-1 w-3 h-3 rounded-full bg-sapphire ring-4 ring-deep"></span>
+        <p class="text-xs font-mono text-ash-500">JUL 2022 &ndash; SEP 2024</p>
+        <h3 class="font-display text-lg font-semibold text-ash-100 mt-1">NOC Technician</h3>
+        <p class="text-sm text-sapphire font-medium">Trace3 &middot; Remote</p>
+        <ul class="mt-3 text-sm text-ash-300 space-y-1.5 list-disc list-inside">
+          <li>Managed user provisioning, onboarding, offboarding, and access modifications for 1,000+ users through Azure AD and Entra ID.</li>
+          <li>Administered access control processes and user lifecycle management while maintaining compliance with organizational security policies.</li>
+          <li>Monitored network security events for 20+ enterprise clients via ConnectWise and ServiceNow, escalating suspicious activity.</li>
+          <li>Resolved 80% of technical and access-related issues within 15 minutes.</li>
+        </ul>
+      </div>
+
+      <div class="relative">
+        <span class="absolute -left-[38px] top-1 w-3 h-3 rounded-full bg-ash-500 ring-4 ring-deep"></span>
+        <p class="text-xs font-mono text-ash-500">MAY 2015 &ndash; MAR 2022</p>
+        <h3 class="font-display text-lg font-semibold text-ash-100 mt-1">IT Consultant</h3>
+        <p class="text-sm text-ash-100 font-medium">TEKAdvance &middot; Grand Rapids, MI</p>
+        <ul class="mt-3 text-sm text-ash-300 space-y-1.5 list-disc list-inside">
+          <li>Conducted IT system assessments and infrastructure troubleshooting for client environments.</li>
+          <li>Implemented firewall configurations and access controls, reducing organizational risk exposure by 25%.</li>
+          <li>Configured secure payment systems and OS upgrades, reducing transaction errors by 15%.</li>
+        </ul>
+      </div>
+
+      <div class="relative">
+        <span class="absolute -left-[38px] top-1 w-3 h-3 rounded-full bg-ash-500 ring-4 ring-deep"></span>
+        <p class="text-xs font-mono text-ash-500">AUG 2018 &ndash; JUL 2022</p>
+        <h3 class="font-display text-lg font-semibold text-ash-100 mt-1">Maintenance Technician</h3>
+        <p class="text-sm text-ash-100 font-medium">Dwelling Place &middot; Grand Rapids, MI</p>
+        <ul class="mt-3 text-sm text-ash-300 space-y-1.5 list-disc list-inside">
+          <li>Implemented systematic troubleshooting processes for facility systems, improving tenant satisfaction by 80%.</li>
+          <li>Reduced response times by 20% through maintenance workflow tracking and process optimization.</li>
+        </ul>
+      </div>
+
+      <div class="relative">
+        <span class="absolute -left-[38px] top-1 w-3 h-3 rounded-full bg-ash-500 ring-4 ring-deep"></span>
+        <p class="text-xs font-mono text-ash-500">APR 2016 &ndash; JUN 2017</p>
+        <h3 class="font-display text-lg font-semibold text-ash-100 mt-1">Geek Squad Agent</h3>
+        <p class="text-sm text-ash-100 font-medium">Best Buy &middot; Grand Rapids, MI</p>
+        <ul class="mt-3 text-sm text-ash-300 space-y-1.5 list-disc list-inside">
+          <li>Achieved 96% customer satisfaction troubleshooting 60+ devices weekly across Apple, Windows, and Android platforms.</li>
+        </ul>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<!-- ============ TECHNICAL SKILLS ============ -->
+<section id="skills" class="py-24 border-t border-line bg-panel/40">
+  <div class="max-w-6xl mx-auto px-5 sm:px-8">
+
+    <div class="reveal max-w-2xl mb-14">
+      <span class="text-xs font-mono text-emerald2 tracking-widest">02 / TECHNICAL SKILLS</span>
+      <h2 class="font-display text-3xl sm:text-4xl font-semibold text-ash-100 mt-3">
+        Built around the identity lifecycle.
+      </h2>
+      <p class="mt-5 text-ash-300 leading-relaxed">
+        Skills organized the way an access control program is: governance and policy first,
+        then authentication, the directories that enforce it, and the tooling that keeps it honest.
+      </p>
+    </div>
+
+    <div class="grid md:grid-cols-2 gap-6">
+
+      <!-- IGA -->
+      <div class="reveal border border-line rounded-xl p-6 bg-panel">
+        <div class="flex items-center gap-3 mb-4">
+          <div class="w-9 h-9 rounded-md bg-sapphire/10 flex items-center justify-center">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#3D7DFF" stroke-width="1.8"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg>
+          </div>
+          <h3 class="font-display font-semibold text-ash-100">Identity Governance & Administration</h3>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <span class="badge-chip text-xs font-mono px-3 py-1.5 rounded-md text-ash-300">Provisioning</span>
+          <span class="badge-chip text-xs font-mono px-3 py-1.5 rounded-md text-ash-300">Deprovisioning</span>
+          <span class="badge-chip text-xs font-mono px-3 py-1.5 rounded-md text-ash-300">User Access Reviews (UAR)</span>
+          <span class="badge-chip text-xs font-mono px-3 py-1.5 rounded-md text-ash-300">Least Privilege (PoLP)</span>
+          <span class="badge-chip text-xs font-mono px-3 py-1.5 rounded-md text-ash-300">Separation of Duties (SoD)</span>
+        </div>
+      </div>
+
+      <!-- Auth -->
+      <div class="reveal border border-line rounded-xl p-6 bg-panel">
+        <div class="flex items-center gap-3 mb-4">
+          <div class="w-9 h-9 rounded-md bg-emerald2/10 flex items-center justify-center">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#22C55E" stroke-width="1.8"><rect x="4" y="10" width="16" height="10" rx="1.5"/><path d="M8 10V7a4 4 0 018 0v3"/></svg>
+          </div>
+          <h3 class="font-display font-semibold text-ash-100">Authentication & Access Control</h3>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <span class="badge-chip text-xs font-mono px-3 py-1.5 rounded-md text-ash-300">SSO</span>
+          <span class="badge-chip text-xs font-mono px-3 py-1.5 rounded-md text-ash-300">MFA</span>
+          <span class="badge-chip text-xs font-mono px-3 py-1.5 rounded-md text-ash-300">SAML 2.0</span>
+          <span class="badge-chip text-xs font-mono px-3 py-1.5 rounded-md text-ash-300">OAuth 2.0</span>
+          <span class="badge-chip text-xs font-mono px-3 py-1.5 rounded-md text-ash-300">RBAC</span>
+          <span class="badge-chip text-xs font-mono px-3 py-1.5 rounded-md text-ash-300">ABAC</span>
+        </div>
+      </div>
+
+      <!-- Directory -->
+      <div class="reveal border border-line rounded-xl p-6 bg-panel">
+        <div class="flex items-center gap-3 mb-4">
+          <div class="w-9 h-9 rounded-md bg-sapphire/10 flex items-center justify-center">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#3D7DFF" stroke-width="1.8"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg>
+          </div>
+          <h3 class="font-display font-semibold text-ash-100">Directory Services & Tools</h3>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <span class="badge-chip text-xs font-mono px-3 py-1.5 rounded-md text-ash-300">Active Directory</span>
+          <span class="badge-chip text-xs font-mono px-3 py-1.5 rounded-md text-ash-300">Microsoft Entra ID (Azure AD)</span>
+          <span class="badge-chip text-xs font-mono px-3 py-1.5 rounded-md text-ash-300">Okta</span>
+          <span class="badge-chip text-xs font-mono px-3 py-1.5 rounded-md text-ash-300">Linux CLI</span>
+        </div>
+      </div>
+
+      <!-- Automation -->
+      <div class="reveal border border-line rounded-xl p-6 bg-panel">
+        <div class="flex items-center gap-3 mb-4">
+          <div class="w-9 h-9 rounded-md bg-emerald2/10 flex items-center justify-center">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#22C55E" stroke-width="1.8"><path d="M4 17l6-6-6-6"/><path d="M12 19h8"/></svg>
+          </div>
+          <h3 class="font-display font-semibold text-ash-100">Automation & Monitoring</h3>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <span class="badge-chip text-xs font-mono px-3 py-1.5 rounded-md text-ash-300">Python (IAM scripting)</span>
+          <span class="badge-chip text-xs font-mono px-3 py-1.5 rounded-md text-ash-300">Wireshark</span>
+          <span class="badge-chip text-xs font-mono px-3 py-1.5 rounded-md text-ash-300">SIEM (Splunk / Chronicle)</span>
+          <span class="badge-chip text-xs font-mono px-3 py-1.5 rounded-md text-ash-300">Identity log analysis</span>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Secondary skill strip -->
+    <div class="reveal mt-10 flex flex-wrap gap-2.5">
+      <span class="text-xs font-mono text-ash-500 px-3 py-1.5">Also:</span>
+      <span class="badge-chip text-xs font-mono px-3 py-1.5 rounded-md text-ash-300">ServiceNow</span>
+      <span class="badge-chip text-xs font-mono px-3 py-1.5 rounded-md text-ash-300">ConnectWise</span>
+      <span class="badge-chip text-xs font-mono px-3 py-1.5 rounded-md text-ash-300">Jira</span>
+      <span class="badge-chip text-xs font-mono px-3 py-1.5 rounded-md text-ash-300">Bomgar Remote Support</span>
+      <span class="badge-chip text-xs font-mono px-3 py-1.5 rounded-md text-ash-300">FortiClient</span>
+      <span class="badge-chip text-xs font-mono px-3 py-1.5 rounded-md text-ash-300">GlobalProtect</span>
+      <span class="badge-chip text-xs font-mono px-3 py-1.5 rounded-md text-ash-300">PCI DSS</span>
+      <span class="badge-chip text-xs font-mono px-3 py-1.5 rounded-md text-ash-300">SQL</span>
+      <span class="badge-chip text-xs font-mono px-3 py-1.5 rounded-md text-ash-300">Physical Access Control</span>
+      <span class="badge-chip text-xs font-mono px-3 py-1.5 rounded-md text-ash-300">IP Surveillance</span>
+      <span class="badge-chip text-xs font-mono px-3 py-1.5 rounded-md text-ash-300">Structured Cabling</span>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============ FEATURED IAM PROJECTS ============ -->
+<section id="projects" class="py-24 border-t border-line">
+  <div class="max-w-6xl mx-auto px-5 sm:px-8">
+
+    <div class="reveal max-w-2xl mb-16">
+      <span class="text-xs font-mono text-sapphire tracking-widest">03 / FEATURED PROJECTS</span>
+      <h2 class="font-display text-3xl sm:text-4xl font-semibold text-ash-100 mt-3">
+        IAM projects, from access request to audit.
+      </h2>
+      <p class="mt-5 text-ash-300 leading-relaxed">
+        Three hands-on labs adapted from certification coursework, each reframed around a real
+        identity governance problem: automated access control, least-privilege enforcement, and
+        threat detection on identity infrastructure.
+      </p>
+    </div>
+
+    <!-- PROJECT 1 -->
+    <article class="reveal grid lg:grid-cols-[0.9fr_1.1fr] gap-10 mb-24 pb-24 border-b border-line">
+      <div>
+        <span class="text-xs font-mono text-ash-500">PROJECT 01</span>
+        <h3 class="font-display text-2xl font-semibold text-ash-100 mt-2">
+          Automated Access Control List (ACL) Management via Python
+        </h3>
+
+        <div class="mt-5 space-y-4 text-sm">
+          <div>
+            <p class="text-xs font-mono text-sapphire mb-1">OBJECTIVE</p>
+            <p class="text-ash-300 leading-relaxed">
+              Replace manual, error-prone access approvals with a script that evaluates each access
+              request against a governed allow-list &mdash; enforcing consistent, auditable decisions
+              at the point of entry rather than after the fact.
+            </p>
+          </div>
+          <div>
+            <p class="text-xs font-mono text-sapphire mb-1">TOOLS USED</p>
+            <p class="text-ash-300 leading-relaxed">Python 3, CSV/plaintext access-list parsing, logging module, argparse</p>
+          </div>
+        </div>
+
+        <img src="images/iam_project1_step1.png" alt="ACL allow-list file structure used as the source of truth for access decisions" class="mt-6 rounded-lg border border-line w-full" loading="lazy" />
+      </div>
+
+      <div>
+        <div class="space-y-6 text-sm text-ash-300 leading-relaxed">
+          <div>
+            <p class="font-display text-ash-100 font-medium mb-1">Step 1 &mdash; Define the source of truth</p>
+            <p>
+              A plaintext allow-list (<code class="text-emerald2">acl_allowlist.csv</code>) holds the
+              only identities and hosts authorized to connect: username, source IP, and permitted
+              access level. This file is version-controlled so every change to who is trusted is
+              reviewable &mdash; the same principle behind a formal access request ticket.
+            </p>
+            <img src="images/iam_project1_step2.png" alt="Terminal view of the allow-list CSV being reviewed before deployment" class="mt-4 rounded-lg border border-line w-full" loading="lazy" />
+          </div>
+
+          <div>
+            <p class="font-display text-ash-100 font-medium mb-1">Step 2 &mdash; Parse each connection attempt</p>
+            <p>
+              The script reads incoming request logs line by line, extracting the username and
+              source IP for each attempted connection, and normalizes them for comparison against
+              the allow-list.
+            </p>
+          </div>
+
+          <div>
+            <p class="font-display text-ash-100 font-medium mb-1">Step 3 &mdash; Evaluate against policy and log the decision</p>
+            <p>
+              Every request is checked against the allow-list. Matches are granted and logged;
+              anything else is denied by default &mdash; a deny-by-default posture rather than
+              allow-by-default, which is the core of least-privilege enforcement.
+            </p>
+          </div>
+
+          <div class="code-block rounded-lg p-4 overflow-x-auto text-xs">
+<pre class="text-ash-300"><code>import csv
+import logging
+from datetime import datetime
+
+logging.basicConfig(filename="acl_decisions.log", level=logging.INFO)
+
+def load_allowlist(path):
+    """Load the governed allow-list: username, source_ip, access_level."""
+    allowlist = {}
+    with open(path, newline="") as f:
+        for row in csv.DictReader(f):
+            allowlist[(row["username"], row["source_ip"])] = row["access_level"]
+    return allowlist
+
+def evaluate_request(username, source_ip, allowlist):
+    """Deny by default; grant only on an explicit allow-list match."""
+    key = (username, source_ip)
+    if key in allowlist:
+        decision, level = "GRANTED", allowlist[key]
+    else:
+        decision, level = "DENIED", "none"
+
+    logging.info(
+        f"{datetime.utcnow().isoformat()} user={username} "
+        f"src={source_ip} decision={decision} level={level}"
+    )
+    return decision
+
+if __name__ == "__main__":
+    allowlist = load_allowlist("acl_allowlist.csv")
+    for username, source_ip in read_connection_attempts("access_requests.log"):
+        evaluate_request(username, source_ip, allowlist)
+</code></pre>
+          </div>
+
+          <img src="images/iam_project1_step3.png" alt="Access decision log output showing granted and denied entries" class="rounded-lg border border-line w-full" loading="lazy" />
+
+          <div class="mt-2 border border-emerald2/25 bg-emerald2/[0.05] rounded-lg p-4">
+            <p class="text-xs font-mono text-emerald2 mb-1">IAM VALUE ADD</p>
+            <p class="text-ash-300">
+              Turns access approval into a repeatable, logged control instead of an ad-hoc decision &mdash;
+              giving auditors a timestamped record of every grant and denial, and closing the gap
+              between "who requested access" and "who actually has it."
+            </p>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- PROJECT 2 -->
+    <article class="reveal grid lg:grid-cols-[0.9fr_1.1fr] gap-10 mb-24 pb-24 border-b border-line">
+      <div>
+        <span class="text-xs font-mono text-ash-500">PROJECT 02</span>
+        <h3 class="font-display text-2xl font-semibold text-ash-100 mt-2">
+          Enforcing Least Privilege & File Security via Linux CLI
+        </h3>
+
+        <div class="mt-5 space-y-4 text-sm">
+          <div>
+            <p class="text-xs font-mono text-emerald2 mb-1">OBJECTIVE</p>
+            <p class="text-ash-300 leading-relaxed">
+              Audit an existing Linux environment for privilege creep, then restructure user
+              groups and file permissions so each account holds only the access its role requires.
+            </p>
+          </div>
+          <div>
+            <p class="text-xs font-mono text-emerald2 mb-1">TOOLS USED</p>
+            <p class="text-ash-300 leading-relaxed">Linux CLI &mdash; groupadd, usermod, chmod, chown, find, getfacl</p>
+          </div>
+        </div>
+
+        <img src="images/iam_project2_step1.png" alt="Directory listing showing overly permissive file permissions before remediation" class="mt-6 rounded-lg border border-line w-full" loading="lazy" />
+      </div>
+
+      <div>
+        <div class="space-y-6 text-sm text-ash-300 leading-relaxed">
+          <div>
+            <p class="font-display text-ash-100 font-medium mb-1">Step 1 &mdash; Audit current access</p>
+            <p>
+              Before changing anything, map who already has access to sensitive directories.
+              A recursive scan flags world-writable files and directories not owned by an
+              expected service group &mdash; the classic signature of privilege creep.
+            </p>
+          </div>
+
+          <div class="code-block rounded-lg p-4 overflow-x-auto text-xs">
+<pre class="text-ash-300"><code># Audit: find world-writable files under /srv/finance
+find /srv/finance -type f -perm -o+w -exec ls -l {} \;
+
+# Audit: list current group memberships for review
+getent group finance-team hr-team
+
+# Review effective ACLs on a sensitive directory
+getfacl /srv/finance/payroll</code></pre>
+          </div>
+
+          <img src="images/iam_project2_step2.png" alt="Terminal output of the world-writable file audit and group membership review" class="rounded-lg border border-line w-full" loading="lazy" />
+
+          <div>
+            <p class="font-display text-ash-100 font-medium mb-1">Step 2 &mdash; Rebuild groups around job function</p>
+            <p>
+              Rather than granting individual users direct file access, accounts are placed into
+              role-based groups. Access is then granted to the group, never the person &mdash;
+              so a role change or offboarding revokes access in one step.
+            </p>
+          </div>
+
+          <div class="code-block rounded-lg p-4 overflow-x-auto text-xs">
+<pre class="text-ash-300"><code># Create role-based groups
+groupadd finance-team
+groupadd finance-readonly
+
+# Assign users to the least-privileged group their role needs
+usermod -aG finance-readonly jsmith
+usermod -aG finance-team    mgarcia
+
+# Set directory ownership to the group, not an individual
+chown -R :finance-team /srv/finance/payroll
+chmod -R 750 /srv/finance/payroll   # rwx owner, r-x group, no access others</code></pre>
+          </div>
+
+          <div>
+            <p class="font-display text-ash-100 font-medium mb-1">Step 3 &mdash; Verify and document the change</p>
+            <p>
+              After remediation, re-run the audit commands to confirm no world-writable files
+              remain and that group membership matches the access review sign-off &mdash;
+              producing evidence for the next User Access Review (UAR) cycle.
+            </p>
+          </div>
+
+          <img src="images/iam_project2_step3.png" alt="Post-remediation audit confirming permissions now follow least privilege" class="rounded-lg border border-line w-full" loading="lazy" />
+
+          <div class="mt-2 border border-sapphire/25 bg-sapphire/[0.05] rounded-lg p-4">
+            <p class="text-xs font-mono text-sapphire mb-1">IAM VALUE ADD</p>
+            <p class="text-ash-300">
+              Converts individual, hard-to-track file grants into role-based access that scales
+              with headcount changes &mdash; directly supporting least privilege and separation
+              of duties without manual, per-user cleanup.
+            </p>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- PROJECT 3 -->
+    <article class="reveal grid lg:grid-cols-[0.9fr_1.1fr] gap-10">
+      <div>
+        <span class="text-xs font-mono text-ash-500">PROJECT 03</span>
+        <h3 class="font-display text-2xl font-semibold text-ash-100 mt-2">
+          Identity Threat Detection & Log Analysis
+        </h3>
+
+        <div class="mt-5 space-y-4 text-sm">
+          <div>
+            <p class="text-xs font-mono text-sapphire mb-1">OBJECTIVE</p>
+            <p class="text-ash-300 leading-relaxed">
+              Analyze authentication logs to identify an unauthorized access attempt &mdash;
+              specifically a brute-force login pattern and an MFA-fatigue push-bombing exploit &mdash;
+              then map findings to MITRE ATT&CK for escalation.
+            </p>
+          </div>
+          <div>
+            <p class="text-xs font-mono text-sapphire mb-1">TOOLS USED</p>
+            <p class="text-ash-300 leading-relaxed">Wireshark, simulated SIEM logs (Splunk-style SPL), MITRE ATT&CK mapping</p>
+          </div>
+        </div>
+
+        <img src="images/iam_project3_step1.png" alt="Wireshark capture showing repeated failed authentication packets from a single source" class="mt-6 rounded-lg border border-line w-full" loading="lazy" />
+      </div>
+
+      <div>
+        <div class="space-y-6 text-sm text-ash-300 leading-relaxed">
+          <div>
+            <p class="font-display text-ash-100 font-medium mb-1">Step 1 &mdash; Identify the anomaly</p>
+            <p>
+              Reviewing authentication logs shows a single account receiving dozens of failed
+              logins within minutes, followed by a spike of MFA push notifications &mdash;
+              a pattern consistent with credential stuffing and MFA fatigue rather than normal
+              user error.
+            </p>
+          </div>
+
+          <div class="code-block rounded-lg p-4 overflow-x-auto text-xs">
+<pre class="text-ash-300"><code>2026-04-11T02:14:03Z AUTH user=r.chen src=91.203.44.12 result=FAILED reason=bad_password
+2026-04-11T02:14:05Z AUTH user=r.chen src=91.203.44.12 result=FAILED reason=bad_password
+2026-04-11T02:14:07Z AUTH user=r.chen src=91.203.44.12 result=FAILED reason=bad_password
+...  (41 failed attempts in 6 minutes)
+2026-04-11T02:20:11Z MFA  user=r.chen src=91.203.44.12 push_sent=true attempt=1
+2026-04-11T02:20:44Z MFA  user=r.chen src=91.203.44.12 push_sent=true attempt=2
+2026-04-11T02:21:02Z MFA  user=r.chen src=91.203.44.12 push_sent=true attempt=3
+2026-04-11T02:21:58Z MFA  user=r.chen src=91.203.44.12 result=APPROVED attempt=4</code></pre>
+          </div>
+
+          <img src="images/iam_project3_step2.png" alt="SIEM dashboard visualizing the spike in failed logins and MFA push attempts" class="rounded-lg border border-line w-full" loading="lazy" />
+
+          <div>
+            <p class="font-display text-ash-100 font-medium mb-1">Step 2 &mdash; Query and correlate in the SIEM</p>
+            <p>
+              A search rule correlates failed-login velocity with a burst of MFA prompts from the
+              same source IP, distinguishing this from a user who simply mistyped a password.
+            </p>
+          </div>
+
+          <div class="code-block rounded-lg p-4 overflow-x-auto text-xs">
+<pre class="text-ash-300"><code>index=auth_logs sourcetype=identity
+| stats count as failed_logins by user, src_ip
+| where failed_logins > 15
+| join user
+    [ search index=auth_logs sourcetype=mfa push_sent=true
+      | stats count as mfa_pushes by user ]
+| where mfa_pushes > 3
+| table user, src_ip, failed_logins, mfa_pushes</code></pre>
+          </div>
+
+          <div>
+            <p class="font-display text-ash-100 font-medium mb-1">Step 3 &mdash; Map to MITRE ATT&CK and respond</p>
+            <p>
+              The pattern maps to <span class="text-ash-100">T1110 (Brute Force)</span> and
+              <span class="text-ash-100">T1621 (Multi-Factor Authentication Request Generation)</span>.
+              Response: force a password reset, revoke active sessions, temporarily disable push-based
+              MFA for the account in favor of number-matching, and flag the source IP for blocking.
+            </p>
+          </div>
+
+          <img src="images/iam_project3_step3.png" alt="Incident response summary documenting the detection, MITRE ATT&CK mapping, and remediation steps" class="rounded-lg border border-line w-full" loading="lazy" />
+
+          <div class="mt-2 border border-emerald2/25 bg-emerald2/[0.05] rounded-lg p-4">
+            <p class="text-xs font-mono text-emerald2 mb-1">IAM VALUE ADD</p>
+            <p class="text-ash-300">
+              Demonstrates that MFA alone isn't a control if its failure modes go unmonitored &mdash;
+              pairing identity logs with a documented detection rule closes the gap between
+              "MFA enabled" and "MFA fatigue actually detected."
+            </p>
+          </div>
+        </div>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<!-- ============ CONTACT / FOOTER ============ -->
+<footer id="contact" class="border-t border-line py-20">
+  <div class="max-w-6xl mx-auto px-5 sm:px-8">
+
+    <div class="reveal grid lg:grid-cols-2 gap-12 items-start">
+      <div>
+        <span class="text-xs font-mono text-sapphire tracking-widest">04 / CONTACT</span>
+        <h2 class="font-display text-3xl sm:text-4xl font-semibold text-ash-100 mt-3">
+          Let's talk access, identity, or your next hire.
+        </h2>
+        <p class="mt-5 text-ash-300 leading-relaxed max-w-md">
+          Open to IAM Analyst, NOC Technician, and Help Desk Analyst roles with federal
+          contractors and enterprise MSPs &mdash; including civilian agency work through
+          Public Trust eligibility.
+        </p>
+      </div>
+
+      <div class="grid sm:grid-cols-3 gap-4">
+        <a href="https://linkedin.com/in/your-profile" target="_blank" rel="noopener noreferrer" class="group flex flex-col gap-3 border border-line rounded-lg p-5 hover:border-sapphire/50 transition-colors bg-panel">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#3D7DFF" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7 10v7M7 7v.01M11 17v-4.5a2 2 0 014 0V17M11 12.5V17"/></svg>
+          <span class="text-sm font-medium text-ash-100">LinkedIn</span>
+          <span class="text-xs text-ash-500 group-hover:text-sapphire transition-colors">Connect &rarr;</span>
+        </a>
+
+        <a href="https://github.com/your-username" target="_blank" rel="noopener noreferrer" class="group flex flex-col gap-3 border border-line rounded-lg p-5 hover:border-emerald2/50 transition-colors bg-panel">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#22C55E" stroke-width="1.8"><path d="M12 2a10 10 0 00-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.46-1.15-1.11-1.46-1.11-1.46-.9-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.08.63-1.33-2.22-.25-4.56-1.11-4.56-4.93 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.6 9.6 0 015 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.83-2.34 4.68-4.57 4.92.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0012 2z"/></svg>
+          <span class="text-sm font-medium text-ash-100">GitHub</span>
+          <span class="text-xs text-ash-500 group-hover:text-emerald2 transition-colors">View repos &rarr;</span>
+        </a>
+
+        <a href="mailto:prince.gwion@gmail.com" class="group flex flex-col gap-3 border border-line rounded-lg p-5 hover:border-sapphire/50 transition-colors bg-panel">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#3D7DFF" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+          <span class="text-sm font-medium text-ash-100">Email</span>
+          <span class="text-xs text-ash-500 group-hover:text-sapphire transition-colors">prince.gwion@gmail.com &rarr;</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="reveal mt-8 flex flex-wrap gap-x-8 gap-y-2 text-xs font-mono text-ash-500">
+      <span>616.634.6398</span>
+      <span>Sebring, FL</span>
+    </div>
+
+    <div class="mt-16 pt-8 border-t border-line flex flex-col sm:flex-row justify-between gap-4 text-xs font-mono text-ash-500">
+      <span>&copy; <span id="year"></span> Prince Gwion &mdash; Identity & Access Management Portfolio</span>
+      <span>session: authenticated · least-privilege by design</span>
+    </div>
+
+  </div>
+</footer>
+
+<!-- ============ SCRIPTS ============ -->
+<script>
+  // Mobile menu toggle
+  const menuBtn = document.getElementById('menu-btn');
+  const mobileMenu = document.getElementById('mobile-menu');
+  menuBtn.addEventListener('click', () => {
+    const isOpen = !mobileMenu.classList.contains('hidden');
+    mobileMenu.classList.toggle('hidden');
+    menuBtn.setAttribute('aria-expanded', String(!isOpen));
+  });
+  mobileMenu.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => {
+      mobileMenu.classList.add('hidden');
+      menuBtn.setAttribute('aria-expanded', 'false');
+    });
+  });
+
+  // Footer year
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // Scroll reveal
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const revealEls = document.querySelectorAll('.reveal');
+  if (reduceMotion) {
+    revealEls.forEach(el => el.classList.add('in-view'));
+  } else {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in-view');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    revealEls.forEach(el => io.observe(el));
+  }
+
+  // Live-feed terminal in hero
+  const feed = document.getElementById('log-feed');
+  const sampleLines = [
+    { t: '02:14:03', tag: 'AUTH', text: 'user=r.chen src=91.203.44.12 status=', status: 'DENIED', cls: 'status-denied' },
+    { t: '02:14:07', tag: 'AUTH', text: 'user=r.chen src=91.203.44.12 status=', status: 'DENIED', cls: 'status-denied' },
+    { t: '02:20:11', tag: 'MFA ', text: 'user=r.chen push_sent=true attempt=1 status=', status: 'PENDING', cls: 'status-info' },
+    { t: '09:41:12', tag: 'AUTH', text: 'user=jsmith method=MFA status=', status: 'GRANTED', cls: 'status-granted' },
+    { t: '09:44:02', tag: 'IAM ', text: 'action=deprovision user=jdoe reason=offboarding status=', status: 'COMPLETE', cls: 'status-granted' },
+    { t: '09:47:31', tag: 'IAM ', text: 'action=uar_review group=finance-team status=', status: 'PASSED', cls: 'status-granted' },
+    { t: '09:52:18', tag: 'AUTH', text: 'user=mgarcia method=SSO status=', status: 'GRANTED', cls: 'status-granted' },
+    { t: '09:58:44', tag: 'ACL ', text: 'src=unlisted_ip user=unknown status=', status: 'DENIED', cls: 'status-denied' },
+  ];
+
+  let i = 0;
+  function pushLine() {
+    const line = sampleLines[i % sampleLines.length];
+    const div = document.createElement('div');
+    div.className = 'log-line';
+    div.innerHTML = `<span class="text-ash-500">[${line.t}]</span> <span class="text-sapphire">${line.tag}</span> <span class="text-ash-300">${line.text}</span><span class="${line.cls} font-medium">${line.status}</span>`;
+    feed.appendChild(div);
+    feed.scrollTop = feed.scrollHeight;
+    if (feed.children.length > 9) {
+      feed.removeChild(feed.firstChild);
+    }
+    i++;
+  }
+
+  // Seed initial lines
+  for (let n = 0; n < 6; n++) pushLine();
+
+  if (!reduceMotion) {
+    setInterval(pushLine, 2200);
+  }
+</script>
+
+</body>
+</html>
